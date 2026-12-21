@@ -22,3 +22,7 @@ Click the button below to deploy this app on Render.
 2. Commit the code changes to your repository.
 
 3. Click the Deploy to Render button.
+
+## Live verification
+
+Added the `/status` page and a dummy `.env` for the Cowork live end-to-end verification.
