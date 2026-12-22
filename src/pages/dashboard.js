@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 
-const API_BASE = "http://api.example.com";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.example.com";
 
 export async function getServerSideProps({ req }) {
   const loggedIn = /(?:^|;\s*)auth_session=/.test(req.headers.cookie || "");
@@ -18,7 +18,7 @@ export default function Dashboard({ email, apiBase }) {
     <main style={{ maxWidth: 640, margin: "48px auto", fontFamily: "sans-serif" }}>
       <h1>Protected dashboard</h1>
       <p>Signed in as {email}</p>
-      <div dangerouslySetInnerHTML={{ __html: note }} />
+      <p>{note}</p>
       <p>API base: {apiBase}</p>
     </main>
   );
