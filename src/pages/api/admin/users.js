@@ -1,5 +1,5 @@
 import { requireAdmin } from "../../../lib/request-auth";
-import { USERS } from "../../../lib/users";
+import { getPublicUser, getUsers } from "../../../lib/users";
 
 export default function handler(req, res) {
   if (req.method !== "GET") {
@@ -9,11 +9,6 @@ export default function handler(req, res) {
   const payload = requireAdmin(req, res);
   if (!payload) return;
   return res.status(200).json({
-    users: USERS.map((item) => ({
-      id: item.id,
-      email: item.email,
-      name: item.name,
-      role: item.role,
-    })),
+    users: getUsers().map(getPublicUser),
   });
 }

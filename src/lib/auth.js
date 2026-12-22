@@ -1,11 +1,20 @@
 import crypto from "crypto";
 
-const JWT_SECRET = "demo-jwt-secret-1234567890";
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET || process.env.AUTH_SECRET;
+  if (!secret) {
+    throw new Error(
+      "Missing JWT_SECRET (or AUTH_SECRET) environment variable. " +
+        "Set it to a long random value before starting the server.",
+    );
+  }
+  return secret;
+}
 
 export function signToken(payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = crypto
-    .createHmac("sha256", JWT_SECRET)
+    .createHmac("sha256", getJwtSecret())
     .update(body)
     .digest("base64url");
   return body + "." + sig;
@@ -16,10 +25,15 @@ export function verifyToken(token) {
   const parts = token.split(".");
   if (parts.length !== 2) return null;
   const [body, sig] = parts;
-  const expected = crypto
-    .createHmac("sha256", JWT_SECRET)
-    .update(body)
-    .digest("base64url");
+  let expected;
+  try {
+    expected = crypto
+      .createHmac("sha256", getJwtSecret())
+      .update(body)
+      .digest("base64url");
+  } catch {
+    return null;
+  }
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
