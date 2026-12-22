@@ -3,6 +3,10 @@
 
 This example shows the most basic idea behind Next. We have 2 pages: `src/pages/index.js` and `src/pages/about.js`. The former responds to `/` requests and the latter to `/about`. Using `next/link` you can add hyperlinks between them with universal routing capabilities.
 
+## Environment variables
+
+Copy `.env.example` to `.env` for local development and fill in real values there. `.env` is intentionally ignored by git; do not commit secrets or real connection strings. Use `.env.example` for placeholders only.
+
 The app in this repo is deployed at https://next-js.onrender.com.
 
 ## Deploy as Node Web Service
