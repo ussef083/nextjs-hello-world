@@ -1,0 +1,3 @@
+[submodule "qa-submodule"]
+	path = qa-submodule
+	url = /tmp/qa_dyn2_sub_20261223102239.git
